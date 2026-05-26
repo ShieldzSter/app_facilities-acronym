@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facilities Acronym Cheat Sheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0D1B2A',
+                        navyLight: '#1B2838',
+                        navyCard: '#162232',
+                        gold: '#F5A623',
+                        goldDark: '#D4900E',
+                        goldLight: '#FCEBD0',
+                        cardBg: '#FFFFFF',
+                        textDark: '#0D1B2A',
+                        textMuted: '#4A5568',
+                        badgeReg: '#1F3864',
+                        badgeMetric: '#C0392B',
+                        badgeHazard: '#E67E22',
+                        badgeEmergency: '#27AE60',
+                        badgeTraining: '#8E44AD',
+                        badgeOps: '#2980B9',
+                    },
+                    fontFamily: {
+                        body: ['Calibri', 'Trebuchet MS', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --navy: #0D1B2A;
+            --gold: #F5A623;
+            --gold-dark: #D4900E;
+            --card-bg: #FFFFFF;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Calibri', 'Trebuchet MS', sans-serif;
+            background-color: var(--navy);
+            color: #FFFFFF;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .search-input:focus {
+            border-bottom: 3px solid var(--gold);
+            outline: none;
+        }
+
+        .card-enter {
+            animation: fadeInUp 0.35s ease both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pill-btn {
+            transition: all 0.2s ease;
+        }
+
+        .pill-btn.active {
+            background-color: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+
+        .pill-btn:not(.active) {
+            background-color: transparent;
+            color: #CBD5E0;
+            border: 2px solid #CBD5E0;
+        }
+
+        .pill-btn:not(.active):hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .acronym-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .acronym-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        /* Mobile A2HS Banner */
+        #a2hs-banner-z9x8 {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            #a2hs-banner-z9x8 {
+                display: flex;
+            }
+            #a2hs-banner-z9x8.banner-hidden {
+                display: none;
+            }
+        }
+
+        /* QR Panel collapse */
+        #qr-panel-content-k3l4 {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        #qr-panel-content-k3l4.expanded {
+            max-height: 600px;
+            opacity: 1;
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+        }
+
+        /* Copy tooltip */
+        .copy-tooltip {
+            position: absolute;
+            background: #27AE60;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 100;
+        }
+        .copy-tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            #header-banner-a1b2 { background: #FFFFFF !important; border-bottom: 3px solid #0D1B2A !important; padding: 12px !important; }
+            #header-banner-a1b2 * { color: #0D1B2A !important; }
+            #header-title-x9k2 { color: #0D1B2A !important; font-size: 24px !important; }
+            #header-subtitle-m3p1 { color: #333 !important; }
+            #search-section-r4t5, #filter-section-w7y8, #print-btn-q2e3, #mobile-menu-btn-z1x2, #mobile-menu-n4m5, footer, app-icon { display: none !important; }
+            #count-display-j6k7 { color: #000 !important; display: none !important; }
+            #cards-grid-v8b9 {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 10px !important;
+                padding: 10px !important;
+            }
+            .acronym-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #CCC !important;
+                padding: 10px !important;
+                page-break-inside: avoid;
+                background: #FFFFFF !important;
+            }
+            .acronym-card * { color: #000 !important; }
+            .acronym-card .acronym-text { font-size: 18px !important; color: #0D1B2A !important; }
+            .acronym-card .fullname-text { color: #333 !important; font-size: 13px !important; }
+            .acronym-card .explain-text { font-size: 11px !important; color: #444 !important; }
+            .category-badge { font-size: 9px !important; }
+            #footer-main-h5j6 { display: block !important; background: #FFF !important; color: #333 !important; text-align: center; font-size: 11px !important; border-top: 1px solid #CCC !important; padding: 8px !important; }
+            #footer-main-h5j6 * { color: #333 !important; }
+            .no-print { display: none !important; }
+            /* Hide mobile/sharing elements on print */
+            #a2hs-banner-z9x8 { display: none !important; }
+            #qr-panel-section-m7n8 { display: none !important; }
+            #header-copy-btn-r5s6 { display: none !important; }
+        }
+    </style>
+</head>
+<body data-id="0" class="font-body">
+    <app-icon data-id="1" hidden data-icon="shield" data-palette="Dark"></app-icon>
+
+    <!-- Add to Home Screen Banner (mobile only) -->
+    <div data-id="2" id="a2hs-banner-z9x8" class="sticky top-0 z-50 bg-gold text-navy px-4 py-3 items-center justify-between gap-3 text-sm font-semibold shadow-md">
+        <span data-id="3" class="flex items-center gap-2 flex-1">
+            <span data-id="4">📲</span>
+            <span data-id="5">Add this app to your Home Screen for quick access!</span>
+        </span>
+        <button data-id="6" id="a2hs-close-btn-w2v3" class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-goldDark transition-colors text-navy font-bold text-lg" aria-label="Close banner">✕</button>
+    </div>
+
+    <!-- Header Banner -->
+    <header data-id="7" id="header-banner-a1b2" class="bg-navy w-full py-8 md:py-12 px-4 text-center border-b-4 border-gold relative">
+        <div data-id="8" class="max-w-5xl mx-auto">
+            <p data-id="9" id="header-dept-t3u4" class="uppercase tracking-[0.3em] text-xs md:text-sm text-gray-300 mb-2 font-semibold">Facilities Team Safety Program</p>
+            <h1 data-id="10" id="header-title-x9k2" class="text-3xl md:text-5xl font-extrabold text-gold leading-tight mb-3">Acronym Cheat Sheet</h1>
+            <p data-id="11" id="header-subtitle-m3p1" class="text-sm md:text-base text-gray-400">Quick Reference Guide for All Facilities Personnel&ensp;|&ensp;Effective June 2026</p>
+        </div>
+        <!-- Header Copy Link Button -->
+        <div data-id="12" id="header-copy-btn-r5s6" class="absolute top-4 right-4 md:top-6 md:right-6">
+            <div data-id="13" class="relative inline-block">
+                <button data-id="14" id="header-copy-link-btn-a8b9" class="bg-gold text-navy font-bold text-xs md:text-sm px-3 py-2 rounded-full hover:bg-goldDark transition-colors flex items-center gap-1.5 min-h-[44px]">
+                    <span data-id="15">📋</span>
+                    <span data-id="16" class="hidden sm:inline">Copy Link</span>
+                </button>
+                <span data-id="17" id="header-copy-tooltip-c1d2" class="copy-tooltip -bottom-9 left-1/2 -translate-x-1/2">✅ Copied!</span>
+            </div>
+        </div>
+    </header>
+
+    <main data-id="18" class="max-w-6xl mx-auto px-4 md:px-6 pb-12">
+
+        <!-- QR Code / Mobile Access Panel -->
+        <section data-id="19" id="qr-panel-section-m7n8" class="mt-6 mb-2 max-w-2xl mx-auto">
+            <button data-id="20" id="qr-toggle-btn-e3f4" class="w-full bg-navyLight border-2 border-gray-600 hover:border-gold text-gold font-bold text-base px-5 py-3 rounded-xl flex items-center justify-center gap-2 transition-colors min-h-[48px]">
+                <span data-id="21">📲</span>
+                <span data-id="22">Mobile Access</span>
+                <span data-id="23" id="qr-toggle-arrow-g5h6" class="transition-transform duration-300">▾</span>
+            </button>
+            <div data-id="24" id="qr-panel-content-k3l4" class="bg-navyCard border-2 border-gray-700 rounded-b-xl px-5">
+                <div data-id="25" class="flex flex-col md:flex-row items-center gap-6">
+                    <!-- QR Code -->
+                    <div data-id="26" class="flex flex-col items-center gap-3 flex-shrink-0">
+                        <p data-id="27" class="text-sm text-gray-300 font-semibold">Scan to open on your phone</p>
+                        <canvas data-id="28" id="qr-canvas-p9q0" width="160" height="160" class="rounded-lg bg-white p-2"></canvas>
+                        <div data-id="29" class="relative inline-block">
+                            <button data-id="30" id="panel-copy-link-btn-r1s2" class="bg-gold text-navy font-bold text-sm px-4 py-2 rounded-lg hover:bg-goldDark transition-colors flex items-center gap-2 min-h-[44px]">
+                                <span data-id="31">📋</span> Copy Link
+                            </button>
+                            <span data-id="32" id="panel-copy-tooltip-t3u4" class="copy-tooltip -bottom-9 left-1/2 -translate-x-1/2">✅ Copied!</span>
+                        </div>
+                    </div>
+                    <!-- Add to Home Screen Guide -->
+                    <div data-id="33" class="flex-1 w-full">
+                        <p data-id="34" class="text-gold font-bold text-sm mb-3 text-center md:text-left">Add to Home Screen</p>
+                        <div data-id="35" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div data-id="36" class="bg-navyLight rounded-lg p-4 border border-gray-600">
+                                <p data-id="37" class="text-gold font-bold text-sm mb-2 flex items-center gap-1">🍎 iPhone (Safari)</p>
+                                <ol data-id="38" class="text-gray-300 text-xs space-y-1 list-decimal list-inside">
+                                    <li data-id="39">Tap the Share icon <span data-id="40" class="text-gold font-bold">(⬆)</span></li>
+                                    <li data-id="41">Tap <span data-id="42" class="font-semibold text-white">Add to Home Screen</span></li>
+                                    <li data-id="43">Tap <span data-id="44" class="font-semibold text-white">Add</span></li>
+                                </ol>
+                            </div>
+                            <div data-id="45" class="bg-navyLight rounded-lg p-4 border border-gray-600">
+                                <p data-id="46" class="text-gold font-bold text-sm mb-2 flex items-center gap-1">🤖 Android (Chrome)</p>
+                                <ol data-id="47" class="text-gray-300 text-xs space-y-1 list-decimal list-inside">
+                                    <li data-id="48">Tap the menu <span data-id="49" class="text-gold font-bold">(⋮)</span></li>
+                                    <li data-id="50">Tap <span data-id="51" class="font-semibold text-white">Add to Home Screen</span></li>
+                                    <li data-id="52">Tap <span data-id="53" class="font-semibold text-white">Add</span></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section data-id="54" id="search-section-r4t5" class="mt-6 mb-4 flex justify-center">
+            <div data-id="55" class="relative w-full max-w-xl">
+                <span data-id="56" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><i data-id="57" data-lucide="search" class="w-5 h-5"></i></span>
+                <input data-id="58" id="search-input-f2g3" type="text" placeholder="Search acronyms or full names…" class="search-input w-full pl-12 pr-4 py-3 rounded-lg bg-navyLight text-white border-2 border-gray-600 focus:border-gold text-base placeholder-gray-500" />
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section data-id="59" id="filter-section-w7y8" class="mb-2">
+            <div data-id="60" id="filter-pills-c4d5" class="flex flex-wrap justify-center gap-2 mb-4">
+                <!-- Pills injected by JS -->
+            </div>
+            <div data-id="61" class="flex flex-wrap items-center justify-between max-w-xl mx-auto mb-2 px-2">
+                <p data-id="62" id="count-display-j6k7" class="text-sm text-gray-400"></p>
+                <button data-id="63" id="print-btn-q2e3" class="flex items-center gap-2 bg-gold text-navy font-bold text-sm px-4 py-2 rounded-lg hover:bg-goldDark transition-colors">
+                    <i data-id="64" data-lucide="printer" class="w-4 h-4"></i>
+                    Print / Export
+                </button>
+            </div>
+        </section>
+
+        <!-- Cards Grid -->
+        <section data-id="65" id="cards-grid-v8b9" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards injected by JS -->
+        </section>
+
+        <!-- No Results -->
+        <div data-id="66" id="no-results-p8q9" class="hidden text-center py-16">
+            <i data-id="67" data-lucide="search-x" class="w-16 h-16 mx-auto text-gray-600 mb-4"></i>
+            <p data-id="68" class="text-xl text-gray-400 font-semibold mb-2">No acronyms found</p>
+            <p data-id="69" class="text-sm text-gray-500">Try a different search term or reset the category filter.</p>
+        </div>
+    </main>
+
+    <footer data-id="70" id="footer-main-h5j6" class="bg-navyLight border-t border-gray-700 py-6 text-center text-gray-500 text-xs px-4">
+        <p data-id="71">Prepared by Facilities Safety Program Office&ensp;|&ensp;Rev. 1.0 — May 2026</p>
+        <p data-id="72" class="mt-1 text-gray-600">Made by Copilot</p>
+    </footer>
+
+    <script>
+        // ─── MINIMAL QR CODE GENERATOR (Pure JS, no external deps) ─────
+        const QRCode = (function() {
+            // Galois Field GF(2^8) with polynomial 0x11D
+            const EXP = new Uint8Array(256);
+            const LOG = new Uint8Array(256);
+            (function() {
+                let v = 1;
+                for (let i = 0; i < 255; i++) {
+                    EXP[i] = v;
+                    LOG[v] = i;
+                    v <<= 1;
+                    if (v >= 256) v ^= 0x11D;
+                }
+                EXP[255] = EXP[0];
+            })();
+
+            function gfMul(a, b) {
+                if (a === 0 || b === 0) return 0;
+                return EXP[(LOG[a] + LOG[b]) % 255];
+            }
+
+            function polyMul(a, b) {
+                const r = new Uint8Array(a.length + b.length - 1);
+                for (let i = 0; i < a.length; i++)
+                    for (let j = 0; j < b.length; j++)
+                        r[i + j] ^= gfMul(a[i], b[j]);
+                return r;
+            }
+
+            function rsGenPoly(n) {
+                let g = new Uint8Array([1]);
+                for (let i = 0; i < n; i++)
+                    g = polyMul(g, new Uint8Array([1, EXP[i]]));
+                return g;
+            }
+
+            function rsEncode(data, ecLen) {
+                const gen = rsGenPoly(ecLen);
+                const msg = new Uint8Array(data.length + ecLen);
+                msg.set(data);
+                for (let i = 0; i < data.length; i++) {
+                    const coef = msg[i];
+                    if (coef !== 0) {
+                        for (let j = 0; j < gen.length; j++)
+                            msg[i + j] ^= gfMul(gen[j], coef);
+                    }
+                }
+                return msg.slice(data.length);
+            }
+
+            // Version/EC tables (version 1-10, EC level L)
+            const VERSION_INFO = [
+                null,
+                { total: 26, ec: 7, dataCodewords: 19, blocks: 1 },   // v1
+                { total: 44, ec: 10, dataCodewords: 34, blocks: 1 },  // v2
+                { total: 70, ec: 15, dataCodewords: 55, blocks: 1 },  // v3
+                { total: 100, ec: 20, dataCodewords: 80, blocks: 1 }, // v4
+                { total: 134, ec: 26, dataCodewords: 108, blocks: 1 },// v5
+                { total: 172, ec: 18, dataCodewords: 136, blocks: 2 },// v6
+                { total: 196, ec: 20, dataCodewords: 156, blocks: 2 },// v7
+                { total: 242, ec: 24, dataCodewords: 194, blocks: 2 },// v8
+                { total: 292, ec: 30, dataCodewords: 232, blocks: 2 },// v9
+                { total: 346, ec: 18, dataCodewords: 274, blocks: 2+2 },// v10
+            ];
+
+            // Detailed block info for versions with multiple block groups
+            const BLOCK_INFO = {
+                6: [{ count: 2, dataPerBlock: 68 }],
+                7: [{ count: 2, dataPerBlock: 78 }],
+                8: [{ count: 2, dataPerBlock: 97 }],
+                9: [{ count: 2, dataPerBlock: 116 }],
+                10: [{ count: 2, dataPerBlock: 68 }, { count: 2, dataPerBlock: 69 }],
+            };
+
+            const ALIGNMENT_POSITIONS = [
+                null, [], [6,18], [6,22], [6,26], [6,30], [6,34],
+                [6,22,38], [6,24,42], [6,26,46], [6,28,50]
+            ];
+
+            function getVersion(dataLen) {
+                // Byte mode capacity (EC level L)
+                const caps = [0, 17, 32, 53, 78, 106, 134, 154, 192, 230, 271];
+                for (let v = 1; v <= 10; v++) {
+                    if (dataLen <= caps[v]) return v;
+                }
+                return 10; // max we support
+            }
+
+            function encodeData(text, version) {
+                const vi = VERSION_INFO[version];
+                const dataCap = vi.dataCodewords;
+                const bytes = [];
+                for (let i = 0; i < text.length; i++) {
+                    const c = text.charCodeAt(i);
+                    if (c < 128) bytes.push(c);
+                    else if (c < 2048) { bytes.push(0xC0 | (c >> 6)); bytes.push(0x80 | (c & 0x3F)); }
+                    else { bytes.push(0xE0 | (c >> 12)); bytes.push(0x80 | ((c >> 6) & 0x3F)); bytes.push(0x80 | (c & 0x3F)); }
+                }
+
+                const bits = [];
+                // Mode indicator: byte mode = 0100
+                bits.push(0, 1, 0, 0);
+                // Character count (8 bits for v1-9, 16 for v10+)
+                const ccLen = version <= 9 ? 8 : 16;
+                for (let i = ccLen - 1; i >= 0; i--)
+                    bits.push((bytes.length >> i) & 1);
+                // Data
+                for (const b of bytes)
+                    for (let i = 7; i >= 0; i--)
+                        bits.push((b >> i) & 1);
+                // Terminator
+                for (let i = 0; i < 4 && bits.length < dataCap * 8; i++)
+                    bits.push(0);
+                // Pad to byte boundary
+                while (bits.length % 8 !== 0) bits.push(0);
+                // Pad bytes
+                const padBytes = [0xEC, 0x11];
+                let padIdx = 0;
+                while (bits.length < dataCap * 8) {
+                    for (let i = 7; i >= 0; i--)
+                        bits.push((padBytes[padIdx] >> i) & 1);
+                    padIdx = (padIdx + 1) % 2;
+                }
+
+                // Convert bits to bytes
+                const codewords = new Uint8Array(dataCap);
+                for (let i = 0; i < dataCap; i++) {
+                    let val = 0;
+                    for (let j = 0; j < 8; j++)
+                        val = (val << 1) | (bits[i * 8 + j] || 0);
+                    codewords[i] = val;
+                }
+
+                return codewords;
+            }
+
+            function generateCodewords(text, version) {
+                const vi = VERSION_INFO[version];
+                const data = encodeData(text, version);
+                const ecPerBlock = vi.ec;
+
+                let blocks;
+                if (BLOCK_INFO[version]) {
+                    blocks = BLOCK_INFO[version];
+                } else {
+                    blocks = [{ count: vi.blocks, dataPerBlock: vi.dataCodewords / vi.blocks }];
+                }
+
+                const dataBlocks = [];
+                const ecBlocks = [];
+                let offset = 0;
+
+                for (const group of blocks) {
+                    for (let i = 0; i < group.count; i++) {
+                        const blockData = data.slice(offset, offset + group.dataPerBlock);
+                        offset += group.dataPerBlock;
+                        dataBlocks.push(blockData);
+                        ecBlocks.push(rsEncode(blockData, ecPerBlock));
+                    }
+                }
+
+                // Interleave
+                const result = [];
+                const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+                for (let i = 0; i < maxDataLen; i++)
+                    for (const b of dataBlocks)
+                        if (i < b.length) result.push(b[i]);
+                const maxEcLen = Math.max(...ecBlocks.map(b => b.length));
+                for (let i = 0; i < maxEcLen; i++)
+                    for (const b of ecBlocks)
+                        if (i < b.length) result.push(b[i]);
+
+                return result;
+            }
+
+            function createMatrix(version) {
+                const size = version * 4 + 17;
+                const matrix = Array.from({ length: size }, () => new Int8Array(size)); // 0 = unset
+                const reserved = Array.from({ length: size }, () => new Uint8Array(size)); // 1 = reserved
+
+                function setModule(r, c, val) {
+                    if (r >= 0 && r < size && c >= 0 && c < size) {
+                        matrix[r][c] = val ? 1 : -1;
+                        reserved[r][c] = 1;
+                    }
+                }
+
+                // Finder patterns
+                function finderPattern(row, col) {
+                    for (let r = -1; r <= 7; r++)
+                        for (let c = -1; c <= 7; c++) {
+                            const rr = row + r, cc = col + c;
+                            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                            const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
+                            const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                            const inSep = r === -1 || r === 7 || c === -1 || c === 7;
+                            setModule(rr, cc, !inSep && (inOuter || inInner));
+                        }
+                }
+                finderPattern(0, 0);
+                finderPattern(0, size - 7);
+                finderPattern(size - 7, 0);
+
+                // Alignment patterns
+                const apos = ALIGNMENT_POSITIONS[version];
+                if (apos && apos.length > 0) {
+                    for (const r of apos)
+                        for (const c of apos) {
+                            // Skip if overlapping finder
+                            if (r <= 8 && c <= 8) continue;
+                            if (r <= 8 && c >= size - 8) continue;
+                            if (r >= size - 8 && c <= 8) continue;
+                            for (let dr = -2; dr <= 2; dr++)
+                                for (let dc = -2; dc <= 2; dc++)
+                                    setModule(r + dr, c + dc,
+                                        Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+                        }
+                }
+
+                // Timing patterns
+                for (let i = 8; i < size - 8; i++) {
+                    setModule(6, i, i % 2 === 0);
+                    setModule(i, 6, i % 2 === 0);
+                }
+
+                // Dark module
+                setModule(size - 8, 8, true);
+
+                // Reserve format info areas
+                for (let i = 0; i < 8; i++) {
+                    if (!reserved[8][i]) { reserved[8][i] = 1; matrix[8][i] = 0; }
+                    if (!reserved[8][size - 1 - i]) { reserved[8][size - 1 - i] = 1; matrix[8][size - 1 - i] = 0; }
+                    if (!reserved[i][8]) { reserved[i][8] = 1; matrix[i][8] = 0; }
+                    if (!reserved[size - 1 - i][8]) { reserved[size - 1 - i][8] = 1; matrix[size - 1 - i][8] = 0; }
+                }
+                if (!reserved[8][8]) { reserved[8][8] = 1; matrix[8][8] = 0; }
+
+                // Reserve version info for v >= 7
+                if (version >= 7) {
+                    for (let i = 0; i < 6; i++)
+                        for (let j = 0; j < 3; j++) {
+                            reserved[i][size - 11 + j] = 1;
+                            reserved[size - 11 + j][i] = 1;
+                        }
+                }
+
+                return { matrix, reserved, size };
+            }
+
+            function placeData(matrix, reserved, size, codewords) {
+                const bits = [];
+                for (const cw of codewords)
+                    for (let i = 7; i >= 0; i--)
+                        bits.push((cw >> i) & 1);
+
+                let bitIdx = 0;
+                let upward = true;
+                for (let col = size - 1; col >= 1; col -= 2) {
+                    if (col === 6) col = 5; // skip timing column
+                    const rows = upward
+                        ? Array.from({ length: size }, (_, i) => size - 1 - i)
+                        : Array.from({ length: size }, (_, i) => i);
+                    for (const row of rows) {
+                        for (let dc = 0; dc <= 1; dc++) {
+                            const c = col - dc;
+                            if (c < 0 || c >= size) continue;
+                            if (reserved[row][c]) continue;
+                            matrix[row][c] = bitIdx < bits.length && bits[bitIdx] ? 1 : -1;
+                            bitIdx++;
+                        }
+                    }
+                    upward = !upward;
+                }
+            }
+
+            function applyMask(matrix, reserved, size, maskNum) {
+                const maskFn = [
+                    (r, c) => (r + c) % 2 === 0,
+                    (r, c) => r % 2 === 0,
+                    (r, c) => c % 3 === 0,
+                    (r, c) => (r + c) % 3 === 0,
+                    (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+                    (r, c) => (r * c) % 2 + (r * c) % 3 === 0,
+                    (r, c) => ((r * c) % 2 + (r * c) % 3) % 2 === 0,
+                    (r, c) => ((r + c) % 2 + (r * c) % 3) % 2 === 0,
+                ][maskNum];
+
+                for (let r = 0; r < size; r++)
+                    for (let c = 0; c < size; c++)
+                        if (!reserved[r][c] && maskFn(r, c))
+                            matrix[r][c] = matrix[r][c] === 1 ? -1 : 1;
+            }
+
+            function placeFormatInfo(matrix, size, maskNum) {
+                // EC level L = 01, mask pattern
+                const ecBits = 0b01;
+                let data = (ecBits << 3) | maskNum;
+                let rem = data;
+                for (let i = 0; i < 10; i++) {
+                    rem = (rem << 1) ^ ((rem >> 9) * 0b10100110111);
+                }
+                const formatBits = ((data << 10) | rem) ^ 0b101010000010010;
+
+                // Place format bits
+                const positions = [
+                    // Around top-left finder
+                    [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5],
+                    [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8],
+                    [2, 8], [1, 8], [0, 8]
+                ];
+                const positions2 = [
+                    // Bottom-left and top-right
+                    [size - 1, 8], [size - 2, 8], [size - 3, 8],
+                    [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8],
+                    [8, size - 8], [8, size - 7], [8, size - 6],
+                    [8, size - 5], [8, size - 4], [8, size - 3],
+                    [8, size - 2], [8, size - 1]
+                ];
+
+                for (let i = 0; i < 15; i++) {
+                    const bit = (formatBits >> (14 - i)) & 1;
+                    const [r1, c1] = positions[i];
+                    matrix[r1][c1] = bit ? 1 : -1;
+                    const [r2, c2] = positions2[i];
+                    matrix[r2][c2] = bit ? 1 : -1;
+                }
+            }
+
+            function generate(text) {
+                const version = getVersion(text.length);
+                const codewords = generateCodewords(text, version);
+                const { matrix, reserved, size } = createMatrix(version);
+                placeData(matrix, reserved, size, codewords);
+
+                // Use mask 0 for simplicity (good enough for display)
+                const bestMask = 0;
+                applyMask(matrix, reserved, size, bestMask);
+                placeFormatInfo(matrix, size, bestMask);
+
+                return { matrix, size };
+            }
+
+            function renderToCanvas(canvas, text, moduleSize) {
+                moduleSize = moduleSize || 4;
+                const { matrix, size } = generate(text);
+                const quiet = 4;
+                const totalSize = (size + quiet * 2) * moduleSize;
+                canvas.width = totalSize;
+                canvas.height = totalSize;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, totalSize, totalSize);
+                ctx.fillStyle = '#0D1B2A';
+                for (let r = 0; r < size; r++)
+                    for (let c = 0; c < size; c++)
+                        if (matrix[r][c] === 1)
+                            ctx.fillRect((c + quiet) * moduleSize, (r + quiet) * moduleSize, moduleSize, moduleSize);
+            }
+
+            return { renderToCanvas };
+        })();
+
+        // ─── DATA ───────────────────────────────────────────────────
+        const acronyms = [
+            // Regulatory & Standards
+            { acronym:"OSHA", fullName:"Occupational Safety and Health Administration", explanation:"The primary U.S. federal agency enforcing workplace safety and health regulations under the OSH Act of 1970.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"CFR", fullName:"Code of Federal Regulations", explanation:"The codification of U.S. federal rules; OSHA standards appear in Title 29 CFR Parts 1910 and 1926.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"NIOSH", fullName:"National Institute for Occupational Safety and Health", explanation:"CDC division that researches occupational disease and injury prevention; develops exposure limits and PPE standards.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"BLS", fullName:"Bureau of Labor Statistics", explanation:"U.S. agency that publishes the annual Survey of Occupational Injuries and Illnesses (SOII) and national TRIR benchmarks.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"NFPA", fullName:"National Fire Protection Association", explanation:"Issues fire and life-safety codes including NFPA 101 (Life Safety Code) and NFPA 10 (Fire Extinguishers).", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"ANSI", fullName:"American National Standards Institute", explanation:"Oversees U.S. voluntary consensus standards; co-publishes ANSI/ASSP Z10 occupational health management standard.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"ASSP", fullName:"American Society of Safety Professionals", explanation:"Professional association for EHS practitioners; co-develops ANSI Z10 safety management system standard.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"ILO", fullName:"International Labour Organization", explanation:"UN agency that sets international labor standards; estimates 340 million occupational accidents occur globally each year.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"AHJ", fullName:"Authority Having Jurisdiction", explanation:"The organization, office, or individual responsible for enforcing local codes and approving equipment or installations.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+            { acronym:"VPP", fullName:"Voluntary Protection Program", explanation:"OSHA's premier recognition program for worksites with exemplary safety and health management systems.", category:"Regulatory & Standards", badgeColor:"#1F3864" },
+
+            // Safety Metrics
+            { acronym:"TRIR", fullName:"Total Recordable Incident Rate", explanation:"Measures the number of OSHA-recordable injuries and illnesses per 100 full-time workers; formula: (Recordable Cases × 200,000) ÷ Total Hours Worked.", category:"Safety Metrics", badgeColor:"#C0392B" },
+            { acronym:"DART", fullName:"Days Away, Restricted, or Transferred Rate", explanation:"Tracks incidents serious enough to cause lost workdays, restricted duty, or job transfer per 100 FTE; a subset of TRIR.", category:"Safety Metrics", badgeColor:"#C0392B" },
+            { acronym:"SOII", fullName:"Survey of Occupational Injuries and Illnesses", explanation:"Annual BLS survey collecting industry injury/illness data used to calculate national and industry-sector TRIR benchmarks.", category:"Safety Metrics", badgeColor:"#C0392B" },
+            { acronym:"KPI", fullName:"Key Performance Indicator", explanation:"A measurable value used to evaluate success; safety KPIs include TRIR, DART, near-miss frequency, and training completion rate.", category:"Safety Metrics", badgeColor:"#C0392B" },
+            { acronym:"FTE", fullName:"Full-Time Equivalent", explanation:"A unit representing one worker employed full time (2,000 hours/year); used as the denominator in TRIR and DART calculations.", category:"Safety Metrics", badgeColor:"#C0392B" },
+            { acronym:"ROI", fullName:"Return on Investment", explanation:"Financial ratio measuring the benefit gained relative to cost; OSHA research shows a 4-to-1 average ROI on workplace safety investments.", category:"Safety Metrics", badgeColor:"#C0392B" },
+            { acronym:"LTIR", fullName:"Lost Time Injury Rate", explanation:"Measures injuries resulting in at least one day away from work per 100 FTE; a more severe subset of DART.", category:"Safety Metrics", badgeColor:"#C0392B" },
+
+            // Hazard & Chemical Safety
+            { acronym:"PPE", fullName:"Personal Protective Equipment", explanation:"Wearable equipment (gloves, helmets, goggles, harnesses) used as the last line of defense in the hierarchy of controls.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+            { acronym:"GHS", fullName:"Globally Harmonized System", explanation:"International system for classifying and labelling chemicals; adopted by OSHA as the basis for the updated HazCom standard.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+            { acronym:"SDS", fullName:"Safety Data Sheet", explanation:"Standardized 16-section document providing hazard information, handling instructions, and emergency procedures for chemicals.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+            { acronym:"MSDS", fullName:"Material Safety Data Sheet", explanation:"Legacy term for SDS used before GHS adoption; replaced by the standardized SDS format in OSHA's 2012 HazCom update.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+            { acronym:"HazCom", fullName:"Hazard Communication", explanation:"OSHA's standard (29 CFR 1910.1200) requiring employers to inform workers about chemical hazards via SDS, labels, and training.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+            { acronym:"LOTO", fullName:"Lockout/Tagout", explanation:"OSHA-mandated procedure (29 CFR 1910.147) for controlling hazardous energy during equipment service and maintenance to prevent accidental start-up.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+            { acronym:"MSD", fullName:"Musculoskeletal Disorder", explanation:"Work-related injuries to muscles, nerves, tendons, and joints (e.g., back strain, carpal tunnel) often caused by repetitive motion or awkward posture.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+            { acronym:"HAZ-MAT", fullName:"Hazardous Materials", explanation:"Substances that pose a risk to health, safety, or property during transport or use; subject to DOT and EPA regulations.", category:"Hazard & Chemical Safety", badgeColor:"#E67E22" },
+
+            // Emergency & Medical
+            { acronym:"AED", fullName:"Automated External Defibrillator", explanation:"Portable device that delivers an electric shock to restore normal heart rhythm during cardiac arrest; required in many facilities under OSHA 1910.151.", category:"Emergency & Medical", badgeColor:"#27AE60" },
+            { acronym:"CPR", fullName:"Cardiopulmonary Resuscitation", explanation:"Emergency procedure combining chest compressions and rescue breathing to maintain blood flow during cardiac arrest.", category:"Emergency & Medical", badgeColor:"#27AE60" },
+            { acronym:"EAP", fullName:"Emergency Action Plan", explanation:"Written plan required by OSHA (29 CFR 1910.38) detailing procedures for evacuation, shelter-in-place, and employee accountability.", category:"Emergency & Medical", badgeColor:"#27AE60" },
+            { acronym:"ERT", fullName:"Emergency Response Team", explanation:"Trained employees designated to respond first to workplace emergencies including fires, spills, and medical events.", category:"Emergency & Medical", badgeColor:"#27AE60" },
+            { acronym:"AED/CPR", fullName:"AED and CPR Combined Certification", explanation:"Combined first-response certification commonly required for safety wardens and supervisors in facilities settings.", category:"Emergency & Medical", badgeColor:"#27AE60" },
+            { acronym:"HAZWOPER", fullName:"Hazardous Waste Operations and Emergency Response", explanation:"OSHA standard (29 CFR 1910.120) for workers involved in cleanup or emergency response to hazardous substance releases.", category:"Emergency & Medical", badgeColor:"#27AE60" },
+
+            // Training & Records
+            { acronym:"JHA", fullName:"Job Hazard Analysis", explanation:"Systematic technique that breaks a job into steps, identifies hazards at each step, and recommends controls; also called JSA.", category:"Training & Records", badgeColor:"#8E44AD" },
+            { acronym:"JSA", fullName:"Job Safety Analysis", explanation:"Alternative term for JHA; used interchangeably across industries to describe pre-task hazard identification.", category:"Training & Records", badgeColor:"#8E44AD" },
+            { acronym:"RCA", fullName:"Root Cause Analysis", explanation:"Structured investigation method (e.g., 5-Why, fishbone diagram) to identify the underlying cause of an incident rather than surface symptoms.", category:"Training & Records", badgeColor:"#8E44AD" },
+            { acronym:"LMS", fullName:"Learning Management System", explanation:"Software platform used to deliver, track, and record employee safety training and certification completion.", category:"Training & Records", badgeColor:"#8E44AD" },
+            { acronym:"OSHA 300", fullName:"OSHA Form 300 — Injury and Illness Log", explanation:"Mandatory annual log of all work-related injuries and illnesses that meet OSHA recordkeeping criteria (29 CFR 1904).", category:"Training & Records", badgeColor:"#8E44AD" },
+            { acronym:"OSHA 301", fullName:"OSHA Form 301 — Incident Report", explanation:"Detailed incident report form completed within 7 days of each OSHA-recordable event; supplements the OSHA 300 log.", category:"Training & Records", badgeColor:"#8E44AD" },
+            { acronym:"SOP", fullName:"Standard Operating Procedure", explanation:"Written step-by-step instructions for performing a task safely and consistently; forms the basis of training and auditing.", category:"Training & Records", badgeColor:"#8E44AD" },
+            { acronym:"RACI", fullName:"Responsible, Accountable, Consulted, Informed", explanation:"Project/task accountability matrix identifying who does the work (R), owns the outcome (A), provides input (C), and is kept updated (I).", category:"Training & Records", badgeColor:"#8E44AD" },
+
+            // Facilities Operations
+            { acronym:"FM", fullName:"Facilities Management", explanation:"Discipline integrating people, place, process, and technology to ensure the built environment functions safely and efficiently.", category:"Facilities Operations", badgeColor:"#2980B9" },
+            { acronym:"HVAC", fullName:"Heating, Ventilation, and Air Conditioning", explanation:"Building systems controlling temperature, humidity, and air quality; HVAC maintenance is a high-hazard activity requiring LOTO procedures.", category:"Facilities Operations", badgeColor:"#2980B9" },
+            { acronym:"CMMS", fullName:"Computerized Maintenance Management System", explanation:"Software used to schedule, track, and document preventive and corrective maintenance work orders.", category:"Facilities Operations", badgeColor:"#2980B9" },
+            { acronym:"PM", fullName:"Preventive Maintenance", explanation:"Scheduled maintenance performed to prevent equipment failure before it occurs; reduces unplanned downtime and safety hazards.", category:"Facilities Operations", badgeColor:"#2980B9" },
+            { acronym:"WO", fullName:"Work Order", explanation:"A formal request or instruction to perform a specific maintenance, repair, or inspection task; tracked in CMMS.", category:"Facilities Operations", badgeColor:"#2980B9" },
+            { acronym:"AHU", fullName:"Air Handling Unit", explanation:"HVAC component that conditions and circulates air throughout a building; requires regular filter replacement and belt inspection.", category:"Facilities Operations", badgeColor:"#2980B9" },
+            { acronym:"IAQ", fullName:"Indoor Air Quality", explanation:"Measure of air cleanliness inside a building; regulated under OSHA General Duty Clause; affected by HVAC maintenance and chemical use.", category:"Facilities Operations", badgeColor:"#2980B9" },
+        ];
+
+        // Sort alphabetically by acronym
+        acronyms.sort((a, b) => a.acronym.localeCompare(b.acronym));
+
+        const categories = ["All", ...new Set(acronyms.map(a => a.category))];
+        const categoryColors = {};
+        acronyms.forEach(a => { categoryColors[a.category] = a.badgeColor; });
+
+        let activeCategory = "All";
+        let searchTerm = "";
+
+        // ─── RENDER PILLS ────────────────────────────────────────
+        const pillContainer = document.getElementById("filter-pills-c4d5");
+        categories.forEach(cat => {
+            const btn = document.createElement("button");
+            btn.className = "pill-btn px-4 py-2 rounded-full text-sm cursor-pointer border-2 min-h-[44px]";
+            btn.textContent = cat;
+            btn.dataset.category = cat;
+            if (cat === "All") btn.classList.add("active");
+            pillContainer.appendChild(btn);
+        });
+
+        // ─── RENDER CARDS ────────────────────────────────────────
+        const grid = document.getElementById("cards-grid-v8b9");
+        const noResults = document.getElementById("no-results-p8q9");
+        const countDisplay = document.getElementById("count-display-j6k7");
+        const totalCount = acronyms.length;
+
+        function renderCards() {
+            const query = searchTerm.toLowerCase().trim();
+            const filtered = acronyms.filter(a => {
+                const matchCat = activeCategory === "All" || a.category === activeCategory;
+                const matchSearch = !query || a.acronym.toLowerCase().includes(query) || a.fullName.toLowerCase().includes(query) || a.explanation.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            grid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                noResults.classList.remove("hidden");
+                countDisplay.textContent = `Showing 0 of ${totalCount} acronyms`;
+                lucide.createIcons();
+                return;
+            }
+
+            noResults.classList.add("hidden");
+            countDisplay.textContent = `Showing ${filtered.length} of ${totalCount} acronyms`;
+
+            filtered.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "acronym-card card-enter bg-cardBg rounded-xl p-5 shadow-lg relative flex flex-col gap-2";
+                card.style.animationDelay = `${idx * 0.03}s`;
+
+                card.innerHTML = `
+                    <p class="acronym-text text-[28px] font-extrabold text-textDark leading-tight">${item.acronym}</p>
+                    <p class="fullname-text text-base font-semibold text-gold leading-snug">${item.fullName}</p>
+                    <p class="explain-text text-sm text-textMuted leading-relaxed mt-1 flex-1">${item.explanation}</p>
+                    <div class="flex justify-end mt-2">
+                        <span class="category-badge text-xs font-bold text-white px-3 py-1 rounded-full" style="background-color:${item.badgeColor}">${item.category}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ─── EVENT LISTENERS ─────────────────────────────────────
+        document.getElementById("search-input-f2g3").addEventListener("input", function() {
+            searchTerm = this.value;
+            renderCards();
+        });
+
+        pillContainer.addEventListener("click", function(e) {
+            const btn = e.target.closest(".pill-btn");
+            if (!btn) return;
+            activeCategory = btn.dataset.category;
+            pillContainer.querySelectorAll(".pill-btn").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            renderCards();
+        });
+
+        document.getElementById("print-btn-q2e3").addEventListener("click", function() {
+            const prevCat = activeCategory;
+            const prevSearch = searchTerm;
+            activeCategory = "All";
+            searchTerm = "";
+            document.getElementById("search-input-f2g3").value = "";
+            renderCards();
+            setTimeout(() => { window.print(); }, 100);
+        });
+
+        // ─── QR CODE PANEL TOGGLE ────────────────────────────────
+        const qrToggleBtn = document.getElementById("qr-toggle-btn-e3f4");
+        const qrPanelContent = document.getElementById("qr-panel-content-k3l4");
+        const qrToggleArrow = document.getElementById("qr-toggle-arrow-g5h6");
+        let qrPanelOpen = false;
+
+        qrToggleBtn.addEventListener("click", function() {
+            qrPanelOpen = !qrPanelOpen;
+            if (qrPanelOpen) {
+                qrPanelContent.classList.add("expanded");
+                qrToggleArrow.style.transform = "rotate(180deg)";
+                qrToggleBtn.classList.add("rounded-b-none");
+            } else {
+                qrPanelContent.classList.remove("expanded");
+                qrToggleArrow.style.transform = "rotate(0deg)";
+                qrToggleBtn.classList.remove("rounded-b-none");
+            }
+        });
+
+        // ─── GENERATE QR CODE ────────────────────────────────────
+        const qrCanvas = document.getElementById("qr-canvas-p9q0");
+        try {
+            QRCode.renderToCanvas(qrCanvas, window.location.href, 4);
+        } catch (e) {
+            // Fallback: draw a placeholder
+            const ctx = qrCanvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, 160, 160);
+            ctx.fillStyle = '#0D1B2A';
+            ctx.font = '12px Calibri';
+            ctx.textAlign = 'center';
+            ctx.fillText('QR Code', 80, 80);
+        }
+
+        // ─── COPY LINK HELPERS ───────────────────────────────────
+        function showTooltip(tooltipEl) {
+            tooltipEl.classList.add("show");
+            setTimeout(() => { tooltipEl.classList.remove("show"); }, 2000);
+        }
+
+        function copyToClipboard(tooltipEl) {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showTooltip(tooltipEl);
+            }).catch(() => {
+                // Fallback
+                const ta = document.createElement("textarea");
+                ta.value = window.location.href;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                showTooltip(tooltipEl);
+            });
+        }
+
+        // Header copy button
+        document.getElementById("header-copy-link-btn-a8b9").addEventListener("click", function() {
+            copyToClipboard(document.getElementById("header-copy-tooltip-c1d2"));
+        });
+
+        // Panel copy button
+        document.getElementById("panel-copy-link-btn-r1s2").addEventListener("click", function() {
+            copyToClipboard(document.getElementById("panel-copy-tooltip-t3u4"));
+        });
+
+        // ─── A2HS BANNER ─────────────────────────────────────────
+        const a2hsBanner = document.getElementById("a2hs-banner-z9x8");
+        const a2hsCloseBtn = document.getElementById("a2hs-close-btn-w2v3");
+
+        // Check sessionStorage for dismissal
+        if (sessionStorage.getItem("a2hs-dismissed") === "true") {
+            a2hsBanner.classList.add("banner-hidden");
+        }
+
+        a2hsCloseBtn.addEventListener("click", function() {
+            a2hsBanner.classList.add("banner-hidden");
+            sessionStorage.setItem("a2hs-dismissed", "true");
+        });
+
+        // ─── INIT ────────────────────────────────────────────────
+        renderCards();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
